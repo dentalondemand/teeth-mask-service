@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.11-slim
 
 # Install system libraries required by MediaPipe
 RUN apt-get update && apt-get install -y \
@@ -16,4 +16,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-CMD uvicorn main:app --host 0.0.0.0 --port ${PORT:-8001}
+CMD ["python", "-c", "import mediapipe; print('MediaPipe:', mediapipe.__version__)"]
+# CMD uvicorn main:app --host 0.0.0.0 --port ${PORT:-8001}
